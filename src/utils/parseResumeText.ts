@@ -90,7 +90,7 @@ export function parseResumeText(text: string): ParsedResume {
   }
 
   // Skills
-  const skillsSectionMatch = text.match(/skills?\s*[:\-]\s*([\s\S]{0,300})/i);
+  const skillsSectionMatch = text.match(/skills?\s*[:-]\s*([\s\S]{0,300})/i);
   if (skillsSectionMatch) {
     const rawSkills = skillsSectionMatch[1]
       .split(/\r?\n/)[0]
@@ -110,7 +110,7 @@ export function parseResumeText(text: string): ParsedResume {
   }
 
   // Projects – only names
-  const projectsMatch = text.match(/projects?\s*[:\-]?\s*([\s\S]{0,600})/i);
+  const projectsMatch = text.match(/projects?\s*[:-]?\s*([\s\S]{0,600})/i);
   if (projectsMatch) {
     const lines = projectsMatch[1]
       .split(/\r?\n/)
@@ -134,7 +134,7 @@ export function parseResumeText(text: string): ParsedResume {
   }
 
   // Experience flag
-  resume.hasExperience = /work\s+experience|experience\s*[:\-]|internship|intern\b/i.test(text);
+ resume.hasExperience = /work\s+experience|experience\s*[:-]|internship|intern\b/i.test(text);
 
   // Name – heuristic
   const lines = text

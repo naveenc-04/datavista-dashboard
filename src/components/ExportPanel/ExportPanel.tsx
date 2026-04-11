@@ -16,7 +16,7 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 const ExportPanel: React.FC<Props> = ({ rows }) => {
-  const [format, setFormat] = useState<"csv" | "xlsx">("csv");
+  const format: "csv" | "xlsx" = "csv";
 
   const handleExport = () => {
     if (!rows.length) return;

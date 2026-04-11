@@ -70,7 +70,10 @@ function App() {
   const [globalSearch, setGlobalSearch] = useState("");
   const [favorites, setFavorites] = useState<FavoritesState>({});
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-    const baseRows = currentDataset?.rows || [];
+    const baseRows = useMemo(
+  () => currentDataset?.rows || [],
+  [currentDataset]
+);
 
   const filteredRows = useMemo(() => {
     let rows = applyFilters(baseRows, filters);
