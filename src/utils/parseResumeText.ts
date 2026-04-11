@@ -121,7 +121,7 @@ if (projectsMatch) {
 
   for (const line of lines) {
     if (/experience|education|skills?/i.test(line)) break;
-    const namePart = line.split(/[–-:]/)[0].trim();
+    const namePart = line.split(/[–:!-]/)[0].trim();
     if (!namePart) continue;
     if (namePart.length > 80) continue;
     if (!projectNames.includes(namePart)) projectNames.push(namePart);
