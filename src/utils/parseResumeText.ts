@@ -110,28 +110,28 @@ export function parseResumeText(text: string): ParsedResume {
   }
 
   // Projects – only names
-  const projectsMatch = text.match(/projects?\s*[:-]?\s*([\s\S]{0,600})/i);
-  if (projectsMatch) {
-    const lines = projectsMatch[1]
-      .split(/\r?\n/)
-      .map(l => l.trim())
-      .filter(l => l.length > 0);
+const projectsMatch = text.match(/projects?\s*[:-]?\s*([\s\S]{0,600})/i);
+if (projectsMatch) {
+  const lines = projectsMatch[1]
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(l => l.length > 0);
 
-    const projectNames: string[] = [];
+  const projectNames: string[] = [];
 
-    for (const line of lines) {
-      if (/experience|education|skills?/i.test(line)) break;
-      const namePart = line.split(/[–\-:]/)[0].trim();
-      if (!namePart) continue;
-      if (namePart.length > 80) continue;
-      if (!projectNames.includes(namePart)) projectNames.push(namePart);
-      if (projectNames.length >= 4) break;
-    }
-
-    if (projectNames.length) {
-      resume.projects = projectNames.join(" | ");
-    }
+  for (const line of lines) {
+    if (/experience|education|skills?/i.test(line)) break;
+    const namePart = line.split(/[–-:]/)[0].trim();
+    if (!namePart) continue;
+    if (namePart.length > 80) continue;
+    if (!projectNames.includes(namePart)) projectNames.push(namePart);
+    if (projectNames.length >= 4) break;
   }
+
+  if (projectNames.length) {
+    resume.projects = projectNames.join(" | ");
+  }
+}
 
   // Experience flag
  resume.hasExperience = /work\s+experience|experience\s*[:-]|internship|intern\b/i.test(text);
