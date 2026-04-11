@@ -94,7 +94,7 @@ export function parseResumeText(text: string): ParsedResume {
   if (skillsSectionMatch) {
     const rawSkills = skillsSectionMatch[1]
       .split(/\r?\n/)[0]
-      .replace(/•|\-/g, " ")
+      .replace(/•|- /g, " ")
       .trim();
     resume.skills = rawSkills;
   } else {
