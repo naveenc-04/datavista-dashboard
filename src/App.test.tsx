@@ -1,9 +1,21 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+// The PDF library needs browser APIs that the test environment does not have.
+jest.mock('react-pdftotext', () => jest.fn());
+// The chart library needs ResizeObserver, which the test environment does not have.
+jest.mock('recharts', () => ({}));
+
+beforeEach(() => localStorage.clear());
+
+test('loads the sample dataset once, even if clicked twice', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const button = screen.getByRole('button', { name: /try sample dataset/i });
+
+  fireEvent.click(button);
+  fireEvent.click(button);
+
+  expect(screen.getByText('1 loaded')).toBeInTheDocument();
+  expect(screen.getByText('Showing 25 of 62 rows')).toBeInTheDocument();
 });
