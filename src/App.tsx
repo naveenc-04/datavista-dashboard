@@ -9,6 +9,7 @@ import SummaryBar from "./components/SummaryBar/SummaryBar";
 import ExportPanel from "./components/ExportPanel/ExportPanel";
 import FavoritesToggle from "./components/FavoritesToggle/FavoritesToggle";
 import TopStats from "./components/TopStats/TopStats";
+import AskData from "./components/AskData/AskData";
 import { Filter } from "./types/dataset";
 import "./index.css";
 import { detectColumnTypes } from "./utils/columnTypes";
@@ -223,6 +224,10 @@ function App() {
               activeFilterCount={activeFilterCount}
             />
           </div>
+
+          {currentDataset && (
+            <AskData key={currentDataset.id} columns={currentDataset.columns} rows={filteredRows} />
+          )}
 
           {/* Summary and chart row */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
