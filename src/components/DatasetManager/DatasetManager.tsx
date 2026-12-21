@@ -3,6 +3,8 @@ import Papa, { ParseResult } from "papaparse";
 import * as XLSX from "xlsx";
 import { Dataset, Row } from "../../types/dataset";
 import ResumeUploader from "../ResumeUploader/ResumeUploader";
+import { createSampleDataset, SAMPLE_DATASET_ID } from "../../data/sampleDataset";
+
 type Props = {
   datasets: Dataset[];
   currentDatasetId: string | null;
@@ -65,6 +67,14 @@ const DatasetManager: React.FC<Props> = ({
     e.target.value = "";
   };
 
+  const handleSample = () => {
+    if (datasets.some(ds => ds.id === SAMPLE_DATASET_ID)) {
+      onSelect(SAMPLE_DATASET_ID);
+      return;
+    }
+    onAdd(createSampleDataset());
+  };
+
     return (
     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-3 space-y-3">
       <div className="flex items-center justify-between">
@@ -81,6 +91,14 @@ const DatasetManager: React.FC<Props> = ({
   />
 </label>
       </div>
+
+      <button
+        type="button"
+        className="w-full text-xs px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+        onClick={handleSample}
+      >
+        Try sample dataset
+      </button>
 
       <ul className="space-y-1 max-h-60 overflow-y-auto text-xs">
         {datasets.map(ds => (
