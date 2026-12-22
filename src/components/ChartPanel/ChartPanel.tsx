@@ -1,27 +1,10 @@
 import React, { useMemo, useState } from "react";
-import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+import ResultChart, { ChartType } from "../ResultChart/ResultChart";
 
 type Props = {
   columns: string[];
   rows: any[];
 };
-
-type ChartType = "bar" | "line" | "pie";
-
-const COLORS = ["#0f766e", "#1d4ed8", "#9333ea", "#f97316", "#e11d48", "#22c55e"];
 
 const ChartPanel: React.FC<Props> = ({ columns, rows }) => {
   const [chartType, setChartType] = useState<ChartType>("bar");
@@ -92,35 +75,7 @@ const ChartPanel: React.FC<Props> = ({ columns, rows }) => {
             Select X and Y columns with numeric values to see a chart.
           </p>
         ) : (
-          <ResponsiveContainer width="100%" height="100%">
-            {chartType === "bar" ? (
-              <BarChart data={chartData}>
-                <XAxis dataKey={xCol} />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey={yCol} fill="#0f766e" />
-              </BarChart>
-            ) : chartType === "line" ? (
-              <LineChart data={chartData}>
-                <XAxis dataKey={xCol} />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey={yCol} stroke="#1d4ed8" />
-              </LineChart>
-            ) : (
-              <PieChart>
-                <Tooltip />
-                <Legend />
-                <Pie data={chartData} dataKey={yCol} nameKey={xCol} label>
-                  {chartData.map((_, idx) => (
-                    <Cell key={idx} fill={COLORS[idx % COLORS.length]} />
-                  ))}
-                </Pie>
-              </PieChart>
-            )}
-          </ResponsiveContainer>
+          <ResultChart type={chartType} data={chartData} xKey={xCol} yKey={yCol} />
         )}
       </div>
     </div>
