@@ -5,7 +5,7 @@ import DatasetManager from "./components/DatasetManager/DatasetManager";
 import DataTable from "./components/DataTable/DataTable";
 import FilterPanel from "./components/FilterPanel/FilterPanel";
 import ChartPanel from "./components/ChartPanel/ChartPanel";
-import SummaryBar from "./components/SummaryBar/SummaryBar";
+import ColumnProfile from "./components/ColumnProfile/ColumnProfile";
 import ExportPanel from "./components/ExportPanel/ExportPanel";
 import FavoritesToggle from "./components/FavoritesToggle/FavoritesToggle";
 import TopStats from "./components/TopStats/TopStats";
@@ -13,7 +13,6 @@ import AskData from "./components/AskData/AskData";
 import AutoSummary from "./components/AutoSummary/AutoSummary";
 import { Filter } from "./types/dataset";
 import "./index.css";
-import { detectColumnTypes } from "./utils/columnTypes";
 
 export type FavoritesState = Record<string, number[]>;
 
@@ -94,19 +93,6 @@ function App() {
     }
     return rows;
   }, [baseRows, filters, globalSearch, showFavoritesOnly, favorites, currentDatasetId]);
-
-  const columnTypes = useMemo(
-    () => detectColumnTypes(baseRows),
-    [baseRows]
-  );
-
-  const numericColumns = useMemo(
-    () =>
-      Object.entries(columnTypes)
-        .filter(([, t]) => t === "numeric")
-        .map(([name]) => name),
-    [columnTypes]
-  );
 
   const columnCount = currentDataset?.columns.length ?? 0; 
   const activeFilterCount = filters.length;
@@ -239,15 +225,9 @@ function App() {
             <AskData key={`ask-${currentDataset.id}`} columns={currentDataset.columns} rows={filteredRows} />
           )}
 
-          {/* Summary and chart row */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-1">
-              <SummaryBar rows={filteredRows} numericColumns={numericColumns} />
-            </div>
-            <div className="lg:col-span-2">
-              <ChartPanel columns={currentDataset?.columns || []} rows={filteredRows} />
-            </div>
-          </div>
+          <ColumnProfile rows={filteredRows} columns={currentDataset?.columns || []} />
+
+          <ChartPanel columns={currentDataset?.columns || []} rows={filteredRows} />
 
           {/* Table and export */}
           <div className="space-y-3">
