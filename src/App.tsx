@@ -10,6 +10,7 @@ import ExportPanel from "./components/ExportPanel/ExportPanel";
 import FavoritesToggle from "./components/FavoritesToggle/FavoritesToggle";
 import TopStats from "./components/TopStats/TopStats";
 import AskData from "./components/AskData/AskData";
+import AutoSummary from "./components/AutoSummary/AutoSummary";
 import { Filter } from "./types/dataset";
 import "./index.css";
 import { detectColumnTypes } from "./utils/columnTypes";
@@ -226,7 +227,16 @@ function App() {
           </div>
 
           {currentDataset && (
-            <AskData key={currentDataset.id} columns={currentDataset.columns} rows={filteredRows} />
+            <AutoSummary
+              key={`summary-${currentDataset.id}`}
+              datasetId={currentDataset.id}
+              columns={currentDataset.columns}
+              rows={currentDataset.rows}
+            />
+          )}
+
+          {currentDataset && (
+            <AskData key={`ask-${currentDataset.id}`} columns={currentDataset.columns} rows={filteredRows} />
           )}
 
           {/* Summary and chart row */}

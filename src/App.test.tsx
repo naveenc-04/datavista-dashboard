@@ -18,4 +18,7 @@ test('loads the sample dataset once, even if clicked twice', () => {
 
   expect(screen.getByText('1 loaded')).toBeInTheDocument();
   expect(screen.getByText('Showing 25 of 62 rows')).toBeInTheDocument();
+
+  // The summary appears straight away from calculated facts, even with no AI service available.
+  expect(screen.getByLabelText('Auto summary')).toHaveTextContent('The data has 62 rows and 7 columns');
 });
