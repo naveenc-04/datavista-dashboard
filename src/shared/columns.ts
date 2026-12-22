@@ -38,3 +38,36 @@ export function profileColumns(rows: Record<string, unknown>[], columns: string[
     };
   });
 }
+
+export type ColumnStats = ColumnProfile & {
+  missingPercent: number;
+  min: number | string | null;
+  max: number | string | null;
+  average: number | null;
+};
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Per-column profile. Blank cells are never counted as zero. */
+export function columnStats(rows: Record<string, unknown>[], columns: string[]): ColumnStats[] {
+  return profileColumns(rows, columns).map(p => {
+    const filled = rows.map(r => r[p.name]).filter(v => !isBlank(v));
+    const base = { ...p, missingPercent: rows.length ? round2((p.missing / rows.length) * 100) : 0 };
+    if (p.type === "number") {
+      const nums = filled.map(toNumber).filter((n): n is number => n !== null);
+      if (!nums.length) return { ...base, min: null, max: null, average: null };
+      return {
+        ...base,
+        min: nums.reduce((a, b) => Math.min(a, b)),
+        max: nums.reduce((a, b) => Math.max(a, b)),
+        average: round2(nums.reduce((a, b) => a + b, 0) / nums.length),
+      };
+    }
+    if (p.type === "date") {
+      // ISO dates sort correctly as text.
+      const dates = filled.map(v => String(v).trim()).sort();
+      return { ...base, min: dates[0] ?? null, max: dates[dates.length - 1] ?? null, average: null };
+    }
+    return { ...base, min: null, max: null, average: null };
+  });
+}
