@@ -26,3 +26,5 @@ export type AskError = { error: string; code: string; retryAfterSeconds?: number
 // Columns that hold contact details or full documents. They are never sent anywhere.
 const PRIVATE_COLUMN = /(e-?mail|phone|mobile|contact|address|rawtext|password|aadhaar|passport)/i;
 export const isPrivateColumn = (name: string) => PRIVATE_COLUMN.test(name);
+
+export type SummaryResponse = { insights: string[]; source: "ai" };

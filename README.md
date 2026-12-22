@@ -64,3 +64,7 @@ For local development use `npx netlify-cli dev`; `npm start` alone does not run 
 **Privacy:** questions, column names, some category values and results are sent to Google. Do not use confidential data.
 
 **Tests:** `npm run test:server`
+
+## Auto summary
+
+After a dataset loads, DataVista shows a few plain-English insights. The facts (row counts, blanks, ranges, common values, strong relationships) are calculated in your browser, and only those facts are sent to `/api/summary` for Gemini to word. Any insight containing a number that is not in the facts is dropped. If Gemini is unavailable or out of quota, the calculated insights are shown instead. Results are cached per dataset for the browser session.
