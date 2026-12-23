@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Local secrets (for example GEMINI_API_KEY used by netlify dev)
+.env
