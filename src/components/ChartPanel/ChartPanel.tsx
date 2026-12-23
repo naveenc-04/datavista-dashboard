@@ -32,7 +32,7 @@ const ChartPanel: React.FC<Props> = ({ columns, rows }) => {
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-3 space-y-3">
-      <div className="flex items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="font-semibold text-slate-700 dark:text-slate-200">Chart</span>
         <select
           className="border rounded px-1 py-0.5 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700"

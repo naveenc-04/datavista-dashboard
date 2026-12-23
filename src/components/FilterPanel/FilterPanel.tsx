@@ -78,7 +78,7 @@ const FilterPanel: React.FC<Props> = ({
       <div className="border-t pt-2 space-y-2 text-xs">
         <div className="flex gap-1">
           <select
-            className="border rounded px-1 py-0.5 flex-1"
+            className="border rounded px-1 py-0.5 flex-1 min-w-0"
             value={newColumn}
             onChange={e => setNewColumn(e.target.value)}
           >
@@ -115,12 +115,12 @@ const FilterPanel: React.FC<Props> = ({
       <div className="border-t pt-2 space-y-2 text-xs">
         <div className="flex gap-1">
           <input
-            className="border rounded px-1 py-0.5 flex-1"
+            className="border rounded px-1 py-0.5 flex-1 min-w-0"
             placeholder="Save filters as..."
             value={saveName}
             onChange={e => setSaveName(e.target.value)}
           />
-          <button className="border rounded px-1 py-0.5" onClick={handleSave}>
+          <button className="border rounded px-1 py-0.5 shrink-0" onClick={handleSave}>
             Save
           </button>
         </div>

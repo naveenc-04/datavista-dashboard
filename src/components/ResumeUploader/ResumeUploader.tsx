@@ -1,5 +1,5 @@
 // src/components/ResumeUploader/ResumeUploader.tsx
-import React from "react";
+import React, { useState } from "react";
 import pdfToText from "react-pdftotext";
 import { Dataset } from "../../types/dataset";
 import { parseResumeText, ParsedResume } from "../../utils/parseResumeText";
@@ -9,9 +9,15 @@ type Props = {
 };
 
 const ResumeUploader: React.FC<Props> = ({ onAddDataset }) => {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
   const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
+    const input = e.target;
+    const files = Array.from(input.files || []);
     if (!files.length) return;
+    setError("");
+    setBusy(true);
 
     const parsed: ParsedResume[] = [];
 
@@ -24,8 +30,15 @@ const ResumeUploader: React.FC<Props> = ({ onAddDataset }) => {
       }
     }
 
+    setBusy(false);
+    const failed = files.length - parsed.length;
+    if (failed)
+      setError(
+        `Could not read ${failed} of ${files.length} PDF${files.length > 1 ? "s" : ""}. They may be scanned images or damaged.` +
+          (parsed.length ? " The others were added." : ""),
+      );
     if (!parsed.length) {
-      e.target.value = "";
+      input.value = "";
       return;
     }
 
@@ -53,7 +66,7 @@ const ResumeUploader: React.FC<Props> = ({ onAddDataset }) => {
     };
 
     onAddDataset(dataset);
-    e.target.value = "";
+    input.value = "";
   };
 
   return (
@@ -68,9 +81,20 @@ const ResumeUploader: React.FC<Props> = ({ onAddDataset }) => {
           accept="application/pdf"
           multiple
           className="hidden"
+          disabled={busy}
           onChange={handleFiles}
         />
       </label>
+      {busy && (
+        <p role="status" className="text-[11px] text-slate-500">
+          Reading PDFs…
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="text-[11px] text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
       <p className="text-[11px] text-slate-500">
         We’ll extract 12th %, skills, projects, experience, and a score out of 100 where possible.
       </p>
