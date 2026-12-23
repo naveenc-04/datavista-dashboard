@@ -6,6 +6,7 @@ import DataTable from "./components/DataTable/DataTable";
 import FilterPanel from "./components/FilterPanel/FilterPanel";
 import ChartPanel from "./components/ChartPanel/ChartPanel";
 import ColumnProfile from "./components/ColumnProfile/ColumnProfile";
+import { createSampleDataset } from "./data/sampleDataset";
 import ExportPanel from "./components/ExportPanel/ExportPanel";
 import FavoritesToggle from "./components/FavoritesToggle/FavoritesToggle";
 import TopStats from "./components/TopStats/TopStats";
@@ -116,7 +117,7 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Top nav */}
-      <header className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur px-6 py-3 flex items-center justify-between">
+      <header className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-sm">
             DV
@@ -142,9 +143,9 @@ function App() {
       </header>
 
       {/* Main layout: sidebar + content */}
-      <div className="flex">
-        {/* Sidebar */}
-        <aside className="w-72 border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 min-h-[calc(100vh-3rem)] p-3 space-y-3">
+      <div className="flex flex-col lg:flex-row">
+        {/* Sidebar: below the content on small screens */}
+        <aside className="order-2 lg:order-1 w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 lg:min-h-[calc(100vh-3rem)] p-3 space-y-3">
           {/* Dataset section */}
           <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-3 space-y-2">
             <div className="flex items-center justify-between">
@@ -185,7 +186,24 @@ function App() {
         </aside>
 
         {/* Content area */}
-        <main className="flex-1 p-4 space-y-4">
+        <main className="order-1 lg:order-2 flex-1 min-w-0 p-3 sm:p-4 space-y-4">
+          {!currentDataset ? (
+            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 text-center space-y-3">
+              <h2 className="text-base font-semibold">Welcome to DataVista</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                Load a dataset to profile its columns, chart it, and ask questions in plain English. Upload a CSV or
+                Excel file from the Dataset panel, or start with some example data.
+              </p>
+              <button
+                type="button"
+                onClick={() => addDataset(createSampleDataset())}
+                className="text-xs px-3 py-1.5 rounded-md bg-emerald-600 text-white hover:bg-emerald-700"
+              >
+                Explore with sample data
+              </button>
+            </div>
+          ) : (
+            <>
           {/* Top controls row */}
           <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
             <div className="flex-1 flex items-center gap-2">
@@ -240,6 +258,8 @@ function App() {
             />
             <ExportPanel rows={filteredRows} />
           </div>
+            </>
+          )}
         </main>
       </div>
     </div>

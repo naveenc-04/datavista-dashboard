@@ -1,7 +1,6 @@
-import React from "react";
-import Papa, { ParseResult } from "papaparse";
-import * as XLSX from "xlsx";
-import { Dataset, Row } from "../../types/dataset";
+import React, { useState } from "react";
+import { Dataset } from "../../types/dataset";
+import { readDatasetFile } from "../../utils/readDatasetFile";
 import ResumeUploader from "../ResumeUploader/ResumeUploader";
 import { createSampleDataset, SAMPLE_DATASET_ID } from "../../data/sampleDataset";
 
@@ -22,49 +21,24 @@ const DatasetManager: React.FC<Props> = ({
   onRemove,
   onRename,
 }) => {
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const [busyWith, setBusyWith] = useState("");
+  const [error, setError] = useState("");
+
+  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
-
-    const name = file.name.replace(/\.(csv|xlsx?|xls)$/i, "");
-
-    if (file.name.endsWith(".csv")) {
-      Papa.parse<Row>(file, {
-        header: true,
-        skipEmptyLines: true,
-        complete(result: ParseResult<Row>) {
-          const rows = result.data;
-          const columns = rows[0] ? Object.keys(rows[0]) : [];
-          const dataset: Dataset = {
-            id: crypto.randomUUID(),
-            name,
-            rows,
-            columns,
-          };
-          onAdd(dataset);
-        },
-      });
-    } else {
-      const reader = new FileReader();
-      reader.onload = evt => {
-        const data = evt.target?.result;
-        const wb = XLSX.read(data as string | ArrayBuffer, { type: "binary" });
-        const wsName = wb.SheetNames[0];
-        const ws = wb.Sheets[wsName];
-        const rows = XLSX.utils.sheet_to_json<Row>(ws);
-        const columns = rows[0] ? Object.keys(rows[0]) : [];
-        const dataset: Dataset = {
-          id: crypto.randomUUID(),
-          name,
-          rows,
-          columns,
-        };
-        onAdd(dataset);
-      };
-      reader.readAsBinaryString(file);
+    setError("");
+    setBusyWith(file.name);
+    try {
+      const { name, columns, rows } = await readDatasetFile(file);
+      onAdd({ id: crypto.randomUUID(), name, rows, columns });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not read this file.");
+    } finally {
+      setBusyWith("");
+      input.value = "";
     }
-
-    e.target.value = "";
   };
 
   const handleSample = () => {
@@ -87,6 +61,7 @@ const DatasetManager: React.FC<Props> = ({
     type="file"
     accept=".csv,.xlsx,.xls"
     className="hidden"
+    disabled={!!busyWith}
     onChange={handleFile}
   />
 </label>
@@ -99,6 +74,17 @@ const DatasetManager: React.FC<Props> = ({
       >
         Try sample dataset
       </button>
+
+      {busyWith && (
+        <p role="status" className="text-xs text-slate-500">
+          Reading {busyWith}…
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
 
       <ul className="space-y-1 max-h-60 overflow-y-auto text-xs">
         {datasets.map(ds => (
