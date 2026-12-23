@@ -4,11 +4,9 @@ Upload a CSV or Excel file (or a batch of PDF resumes), explore it, and ask ques
 
 **Live demo:** https://datavistan.netlify.app/ · No file handy? Click **Explore with sample data**.
 
-<!-- Add after recording (see docs/screenshots/):
 ![DataVista dashboard](docs/screenshots/dashboard.png)
-![Ask your data](docs/screenshots/ask-your-data.gif)
--->
 
+![Ask your data](docs/screenshots/ask-your-data.gif)
 ## Features
 
 | Feature | What it does |
